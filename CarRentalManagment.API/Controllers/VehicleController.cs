@@ -12,9 +12,9 @@ public class VehicleController : ControllerBase
 	}
 
 	[HttpGet()]
-	public IActionResult GetAll()
+	public IActionResult GetAll([FromQuery] VehicleQuery query)
 	{
-		var result = _vehicleService.GetAll();
+		var result = _vehicleService.GetAll(query);
 
         return Ok(result);
 	}

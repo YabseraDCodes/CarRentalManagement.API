@@ -5,3 +5,4 @@ global using CarRentalManagement.API.Services.Vehicles;
 global using CarRentalManagement.API.Services.Rents;
 global using CarRentalManagement.API.Services.Renters;
 global using CarRentalManagement.API.Services.RentalAgencies;
+global using CarRentalManagement.API.DTOs;

@@ -5,9 +5,14 @@ public class VehicleService : IVehicleService
 {
     private readonly List<Vehicle> allVehicles = VehicleSeedData.Vehicles;
 
-    public List<Vehicle> GetAll()
+    public List<Vehicle> GetAll(VehicleQuery query)
     {
-        return allVehicles;
+        var result = allVehicles
+            .Where(v => query.IsAvailable == null || query.IsAvailable == v.IsAvailable)
+            .Where(v => query.AgencyId == null || query.AgencyId == v.RentalAgencyId)
+            .ToList();
+
+        return result;
     }
 
     public Vehicle? GetById(int id)

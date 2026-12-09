@@ -1,5 +1,3 @@
-using CarRentalManagment.API.Models;
-
 namespace CarRentalManagment.API.Data.SeedData
 {
     public static class VehicleSeedData
