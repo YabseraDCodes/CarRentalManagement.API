@@ -1,15 +1,26 @@
-using CarRentalManagment.API.Data.SeedData;
-using Microsoft.AspNetCore.Mvc;
-
 namespace CarRentalManagment.API.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
 public class RenterController : ControllerBase
 {
+    private readonly IRenterService _renterService;
+
+    public RenterController(IRenterService renterService)
+    {
+        _renterService = renterService;
+    }
+
     [HttpGet]
     public IActionResult GetAll()
     {
-        return Ok(RenterSeedData.Renters);
+        return Ok(_renterService.GetAll());
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetById(int id)
+    {
+        var renter = _renterService.GetById(id);
+        return renter is null ? NotFound() : Ok(renter);
     }
 }

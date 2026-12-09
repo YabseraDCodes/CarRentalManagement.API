@@ -4,16 +4,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IVehicleService, VehicleService>();
+builder.Services.AddScoped<IRentService, RentService>();
+builder.Services.AddScoped<IRenterService, RenterService>();
+builder.Services.AddScoped<IRentalAgencyService, RentalAgencyService>();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.Swagger();
-    app.SwaggerUI();
+    app.MapSwagger();
+    app.MapSwaggerUI();
 }
 
 app.UseHttpsRedirection();
