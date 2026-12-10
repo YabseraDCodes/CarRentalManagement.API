@@ -11,10 +11,11 @@ public class RentalAgencyController : ControllerBase
         _rentalAgencyService = rentalAgencyService;
     }
 
-    [HttpGet]
-    public IActionResult GetAll()
+    [HttpGet()]
+    public IActionResult GetAll([FromQuery] RentalAgencyQuery query)
     {
-        return Ok(_rentalAgencyService.GetAll());
+        var result = _rentalAgencyService.GetAll(query);
+        return Ok(result);
     }
 
     [HttpGet("{id}")]

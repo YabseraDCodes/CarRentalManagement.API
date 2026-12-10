@@ -12,9 +12,9 @@ public class RenterController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetAll()
+    public IActionResult GetAll([FromQuery] RenterQuery query)
     {
-        return Ok(_renterService.GetAll());
+        return Ok(_renterService.GetAll(query));
     }
 
     [HttpGet("{id}")]

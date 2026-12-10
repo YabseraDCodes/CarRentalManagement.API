@@ -2,6 +2,6 @@ namespace CarRentalManagement.API.Services.RentalAgencies;
 
 public interface IRentalAgencyService
 {
-    List<RentalAgency> GetAll();
-    RentalAgency? GetById(int id);
+    List<RentalAgencyDTO> GetAll(RentalAgencyQuery query);
+    RentalAgencyDTO? GetById(int id);
 }
