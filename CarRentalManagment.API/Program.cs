@@ -6,6 +6,9 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.PropertyNamingPolicy =
     System.Text.Json.JsonNamingPolicy.CamelCase;
+
+    options.JsonSerializerOptions.DefaultIgnoreCondition =
+    System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault;
 });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddSwaggerGen();
