@@ -3,6 +3,9 @@ namespace CarRentalManagement.API.Services.Rents;
 public class RentService : IRentService
 {
     private readonly List<Rent> allRents = RentSeedData.Rents;
+    private static readonly List<Rent> _rents = new List<Rent>();
+
+    private static int _nextId = 1;
 
     public List<Rent> GetAll(RentQuery query)
     {
@@ -16,5 +19,23 @@ public class RentService : IRentService
             .ToList();
     }
 
-    public Rent? GetById(int id) => allRents.FirstOrDefault(rent => rent.Id == id);
+    public Rent? GetById(int id) => _rents.FirstOrDefault(rent => rent.Id == id);
+
+    public Rent CreateRent(CreateRentDTO createDTO)
+    {
+        Rent r = new Rent
+        {
+            Id = _nextId++,
+            VehicleId = createDTO.VehicleId,
+            RentalAgencyId = createDTO.RentalAgencyId,
+            RenterId = createDTO.RenterId,
+            StartDate = createDTO.StartDate,
+            EndDate = createDTO.EndDate,
+            TotalPrice = 545.42M,
+            RentalStatus = RentalStatus.Approved
+        };
+
+        _rents.Add(r);
+        return r;
+    }
 }

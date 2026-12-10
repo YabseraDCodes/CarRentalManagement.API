@@ -23,4 +23,12 @@ public class RentController : ControllerBase
         var rent = _rentService.GetById(id);
         return rent is null ? NotFound() : Ok(rent);
     }
+
+    [HttpPost()]
+    public IActionResult CreateOrder([FromBody] CreateRentDTO createDTO)
+    {
+        var rent = _rentService.CreateRent(createDTO);
+        return CreatedAtAction(nameof(GetById), new { id = rent.Id }, rent);
+
+    }
 }

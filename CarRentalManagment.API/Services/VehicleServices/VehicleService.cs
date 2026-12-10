@@ -5,14 +5,31 @@ public class VehicleService : IVehicleService
 {
     private readonly List<Vehicle> allVehicles = VehicleSeedData.Vehicles;
 
-    public List<Vehicle> GetAll(VehicleQuery query)
+    public PaginatedResultDTO<Vehicle> GetAll(VehicleQuery query)
     {
+        
+
         var result = allVehicles
             .Where(v => query.IsAvailable == null || query.IsAvailable == v.IsAvailable)
             .Where(v => query.AgencyId == null || query.AgencyId == v.RentalAgencyId)
             .ToList();
 
-        return result;
+        var totalCount = result.Count;
+
+        var toReturn = result
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .ToList();
+
+        PaginatedResultDTO<Vehicle> resultDTO = new PaginatedResultDTO<Vehicle>
+        {
+            TotalCount = totalCount,
+            Page = query.Page,
+            PageSize = query.PageSize,
+            Data = toReturn
+        };
+
+        return resultDTO;
     }
 
     public Vehicle? GetById(int id)
