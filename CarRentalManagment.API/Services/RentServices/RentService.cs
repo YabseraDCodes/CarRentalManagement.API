@@ -6,6 +6,7 @@ public class RentService : IRentService
     private static readonly List<Rent> _rents = new List<Rent>();
 
     private static int _nextId = 1;
+    private static int _nextRenterId = 1;
 
     public List<Rent> GetAll(RentQuery query)
     {
@@ -28,10 +29,12 @@ public class RentService : IRentService
             Id = _nextId++,
             VehicleId = createDTO.VehicleId,
             RentalAgencyId = createDTO.RentalAgencyId,
-            RenterId = createDTO.RenterId,
+            RenterName = createDTO.RenterName,
+            RenterId = createDTO.RenterId ?? _nextRenterId++,
+            RenterPhone = createDTO.RenterPhone,
             StartDate = createDTO.StartDate,
             EndDate = createDTO.EndDate,
-            TotalPrice = 545.42M,
+            TotalPrice = createDTO.TotalPrice,
             RentalStatus = RentalStatus.Approved
         };
 

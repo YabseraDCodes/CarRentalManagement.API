@@ -8,4 +8,5 @@ public class RentQuery
     public RentalStatus? Status { get; set; }
     public DateTime? StartDateFrom { get; set; }
     public DateTime? StartDateTo { get; set; }
+    public decimal TotalPrice { get; set; }
 }
