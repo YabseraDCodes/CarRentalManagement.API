@@ -17,5 +17,7 @@ public record CreateRentDTO
     public string RenterPhone { get; init; }
 	public DateTime StartDate { get; init; }
 	public DateTime EndDate { get; init; }
+    [Required(ErrorMessage = "Total price is required.")]
+    [ETBAttribute]
     public decimal TotalPrice { get; init; }
 }
