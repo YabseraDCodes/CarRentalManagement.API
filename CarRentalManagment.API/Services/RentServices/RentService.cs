@@ -8,6 +8,13 @@ public class RentService : IRentService
     private static int _nextId = 1;
     private static int _nextRenterId = 1;
 
+    private readonly IVehicleService _vehicleService;
+
+    public RentService(IVehicleService vehicleService)
+    {
+        _vehicleService = vehicleService;
+    }
+
     public List<Rent> GetAll(RentQuery query)
     {
         return allRents
@@ -22,8 +29,20 @@ public class RentService : IRentService
 
     public Rent? GetById(int id) => _rents.FirstOrDefault(rent => rent.Id == id);
 
-    public Rent CreateRent(CreateRentDTO createDTO)
+    public Result<Rent> CreateRent(CreateRentDTO createDTO)
     {
+        var vehicle = _vehicleService.GetById(createDTO.VehicleId);
+
+        if(vehicle is null)
+        {
+            return Result<Rent>.Fail("VEHICLE_NOT_FOUND", $"Vehicle with ID {createDTO.VehicleId} not found.", 404);
+        }
+
+        if (!vehicle.IsAvailable)
+        {
+            return Result<Rent>.Fail("VEHICLE_NOT_AVAILABLE", $"Vehicle with ID {createDTO.VehicleId} is not available.", 409);
+        }
+
         Rent r = new Rent
         {
             Id = _nextId++,
@@ -39,6 +58,7 @@ public class RentService : IRentService
         };
 
         _rents.Add(r);
-        return r;
+        //return r
+        return Result<Rent>.Ok(r);
     }
 }

@@ -27,7 +27,19 @@ public class RentController : ControllerBase
     [HttpPost()]
     public IActionResult CreateOrder([FromBody] CreateRentDTO createDTO)
     {
-        var rent = _rentService.CreateRent(createDTO);
+        var result = _rentService.CreateRent(createDTO);
+
+        if (!result.IsSuccess)
+        {
+            return Problem(
+                title: result.Error?.Message,
+                statusCode: result.Error?.Status,
+                detail: result.Error?.Code
+                );
+        }
+
+        var rent = result.Value;
+
         return CreatedAtAction(nameof(GetById), new { id = rent.Id }, rent);
 
     }

@@ -8,3 +8,4 @@ global using CarRentalManagement.API.Services.RentalAgencies;
 global using CarRentalManagement.API.DTOs;
 global using CarRentalManagement.API.Mappers;
 global using CarRentalManagement.API.Validation;
+global using CarRentalManagement.API.Common;

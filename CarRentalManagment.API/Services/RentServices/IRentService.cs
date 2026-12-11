@@ -4,5 +4,5 @@ public interface IRentService
 {
     List<Rent> GetAll(RentQuery query);
     Rent? GetById(int id);
-    Rent CreateRent(CreateRentDTO createDTO);
+    Result<Rent> CreateRent(CreateRentDTO createDTO);
 }
