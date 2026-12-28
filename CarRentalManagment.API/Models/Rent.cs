@@ -12,6 +12,9 @@ namespace CarRentalManagment.API.Models
         public DateTime EndDate { get; set; }
         public decimal TotalPrice { get; set; }
         public RentalStatus RentalStatus { get; set; }
+        public string? ConfirmationPhoto { get; set; }
+        public string? ConfirmationOriginalName { get; set; }
+        public string? ConfirmationContentType { get; set; }
         
         // Potentially add the following in the future
         //public Vehicle? Vehicle { get; set; }

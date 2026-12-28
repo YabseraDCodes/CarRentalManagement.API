@@ -39,3 +39,8 @@ Thumbs.db
 
 # Publish output
 [Pp]ublish/
+
+# Local uploads and email outbox
+uploads/
+carrental-uploads/
+outbox/

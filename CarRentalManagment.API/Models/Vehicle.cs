@@ -11,5 +11,8 @@ namespace CarRentalManagment.API.Models
         public decimal PricePerDay { get; set; }
         public bool IsAvailable { get; set; }
         public int RentalAgencyId { get; set; }
+        public string? PhotoFileName { get; set; }
+        public string? PhotoOriginalName { get; set; }
+        public string? PhotoContentType { get; set; }
     }
 }

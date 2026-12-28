@@ -1,0 +1,6 @@
+Dear {{RenterName}},
+
+Your vehicle booking {{RentRef}} for {{TotalEtb}} is confirmed.
+Booked at: {{BookedAt}} (Addis Ababa time)
+
+Thank you for choosing CarRental.

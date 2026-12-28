@@ -71,3 +71,73 @@ Content-Type: application/json
 {
   "refreshToken": "{{loginSara.response.body.refreshToken}}"
 }
+
+### 12. Create a rent as Abel -> 201 Created (also writes .eml to outbox/)
+POST {{HostAddress}}/api/v1/rent
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "vehicleId": 1,
+  "rentalAgencyId": 1,
+  "renterName": "Abel <script>alert(1)</script> Mekonnen",
+  "renterId": 1,
+  "renterPhone": "+251911200001",
+  "startDate": "2026-12-29T09:00:00Z",
+  "endDate": "2026-12-31T09:00:00Z",
+  "totalPrice": 3600.50
+}
+
+### 13. Upload a vehicle photo as Sara (RentalAgencyId = 1) -> 201 Created
+# Replace ./sample.jpg with a real JPEG file on your machine
+POST {{HostAddress}}/api/v1/vehicle/1/photo
+Authorization: Bearer {{loginSara.response.body.accessToken}}
+Content-Type: multipart/form-data; boundary=----CarRentalBoundary
+
+------CarRentalBoundary
+Content-Disposition: form-data; name="file"; filename="sample.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+------CarRentalBoundary--
+
+### 14. Read public vehicle photo (Cache-Control: public, max-age=604800) -> 200 OK
+GET {{HostAddress}}/api/v1/vehicle/1/photo
+
+### 15. Upload private rent confirmation photo as Abel -> 201 Created
+POST {{HostAddress}}/api/v1/rent/1/confirmation-photo
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+Content-Type: multipart/form-data; boundary=----CarRentalBoundary
+
+------CarRentalBoundary
+Content-Disposition: form-data; name="file"; filename="confirm.jpg"
+Content-Type: image/jpeg
+
+< ./sample.jpg
+------CarRentalBoundary--
+
+### 16. Read private rent confirmation photo as Abel (Cache-Control: private, no-store) -> 200 OK
+GET {{HostAddress}}/api/v1/rent/1/confirmation-photo
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+
+### 17. Update rent status as Sara (pushes RentStatusChanged via SignalR /hubs/rents) -> 200 OK
+PATCH {{HostAddress}}/api/v1/rent/1/status
+Authorization: Bearer {{loginSara.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "status": 1
+}
+
+### 18. Submit a complaint on rent 1 as Abel (AI classified, phone stripped) -> 201 Created
+POST {{HostAddress}}/api/v1/rent/1/complaints
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "text": "The car was delivered 45 minutes late. Call me at +251911200001."
+}
+
+### 19. Read complaints for rent 1 as Abel -> 200 OK
+GET {{HostAddress}}/api/v1/rent/1/complaints
+Authorization: Bearer {{loginAbel.response.body.accessToken}}

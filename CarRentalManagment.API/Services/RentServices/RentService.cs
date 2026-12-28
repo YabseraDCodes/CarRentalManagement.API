@@ -1,3 +1,5 @@
+using CarRentalManagement.API.Notifications;
+
 namespace CarRentalManagement.API.Services.Rents;
 
 public class RentService : IRentService
@@ -9,10 +11,17 @@ public class RentService : IRentService
     private static int _nextRenterId = 1;
 
     private readonly IVehicleService _vehicleService;
+    private readonly IEventBus _events;
+    private readonly IRentStatusNotifier _statusNotifier;
 
-    public RentService(IVehicleService vehicleService)
+    public RentService(
+        IVehicleService vehicleService,
+        IEventBus events,
+        IRentStatusNotifier statusNotifier)
     {
         _vehicleService = vehicleService;
+        _events = events;
+        _statusNotifier = statusNotifier;
     }
 
     public List<Rent> GetAll(RentQuery query)
@@ -31,7 +40,7 @@ public class RentService : IRentService
         _rents.FirstOrDefault(rent => rent.Id == id)
         ?? allRents.FirstOrDefault(rent => rent.Id == id);
 
-    public Result<Rent> CreateRent(CreateRentDTO createDTO)
+    public async Task<Result<Rent>> CreateRentAsync(CreateRentDTO createDTO)
     {
         var vehicle = _vehicleService.GetById(createDTO.VehicleId);
 
@@ -60,7 +69,30 @@ public class RentService : IRentService
         };
 
         _rents.Add(r);
-        //return r
+
+        // Enqueue onto background Channel<T> and return immediately
+        await _events.RaiseAsync(new RentCreatedEvent(
+            r.Id,
+            r.RenterId,
+            r.RenterName,
+            r.RenterPhone,
+            r.TotalPrice,
+            DateTime.UtcNow));
+
         return Result<Rent>.Ok(r);
+    }
+
+    public async Task<Result<Rent>> UpdateStatusAsync(int id, RentalStatus status, CancellationToken ct = default)
+    {
+        var rent = GetById(id);
+        if (rent is null)
+        {
+            return Result<Rent>.Fail("RENT_NOT_FOUND", $"Rent with ID {id} not found.", 404);
+        }
+
+        rent.RentalStatus = status;
+        await _statusNotifier.NotifyStatusChangedAsync(rent.Id, status, ct);
+
+        return Result<Rent>.Ok(rent);
     }
 }
