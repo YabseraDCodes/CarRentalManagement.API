@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
+
 namespace CarRentalManagment.API.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class RentalAgencyController : ControllerBase
@@ -11,6 +14,7 @@ public class RentalAgencyController : ControllerBase
         _rentalAgencyService = rentalAgencyService;
     }
 
+    [AllowAnonymous]
     [HttpGet()]
     public IActionResult GetAll([FromQuery] RentalAgencyQuery query)
     {
@@ -18,6 +22,7 @@ public class RentalAgencyController : ControllerBase
         return Ok(result);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {

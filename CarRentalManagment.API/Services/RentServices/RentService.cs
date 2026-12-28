@@ -27,7 +27,9 @@ public class RentService : IRentService
             .ToList();
     }
 
-    public Rent? GetById(int id) => _rents.FirstOrDefault(rent => rent.Id == id);
+    public Rent? GetById(int id) =>
+        _rents.FirstOrDefault(rent => rent.Id == id)
+        ?? allRents.FirstOrDefault(rent => rent.Id == id);
 
     public Result<Rent> CreateRent(CreateRentDTO createDTO)
     {

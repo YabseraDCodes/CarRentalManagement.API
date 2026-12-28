@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
+
 namespace CarRentalManagment.API.Controllers;
 
+[Authorize(Roles = "RentalAgency")]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class RenterController : ControllerBase

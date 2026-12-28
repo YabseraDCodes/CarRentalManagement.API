@@ -1,6 +1,73 @@
-@CarRentalManagment.API_HostAddress = http://localhost:5173
+@HostAddress = http://localhost:5173
 
-GET {{CarRentalManagment.API_HostAddress}}/weatherforecast/
+### 1. Public endpoint (no token needed)
+GET {{HostAddress}}/api/v1/vehicle
 Accept: application/json
 
-###
+### 2. Protected endpoint without token -> 401 Unauthorized
+GET {{HostAddress}}/api/v1/rent/1
+Accept: application/json
+
+### 3. Register a new Renter -> 201 Created
+POST {{HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Dawit Kebede",
+  "phoneNumber": "+251911200099",
+  "password": "MyPassword123",
+  "role": "Renter"
+}
+
+### 4. Login as seeded Renter 1 (Abel, RenterId = 1) -> 200 OK
+# @name loginAbel
+POST {{HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "phoneNumber": "+251911200001",
+  "password": "Pass1234!"
+}
+
+### 5. Abel reads his own rent (Id = 1, RenterId = 1) -> 200 OK
+GET {{HostAddress}}/api/v1/rent/1
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+
+### 6. Abel tries to read Meron's rent (Id = 2, RenterId = 2) -> 403 Forbidden (IDOR blocked)
+GET {{HostAddress}}/api/v1/rent/2
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+
+### 7. Abel tries to list all rents (RentalAgency only) -> 403 Forbidden
+GET {{HostAddress}}/api/v1/rent
+Authorization: Bearer {{loginAbel.response.body.accessToken}}
+
+### 8. Refresh token rotation -> 200 OK (new access + refresh token)
+POST {{HostAddress}}/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{loginAbel.response.body.refreshToken}}"
+}
+
+### 9. Login as seeded RentalAgency (Sara, RentalAgencyId = 1) -> 200 OK
+# @name loginSara
+POST {{HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "phoneNumber": "+251911100001",
+  "password": "Pass1234!"
+}
+
+### 10. Sara lists all rents -> 200 OK
+GET {{HostAddress}}/api/v1/rent
+Authorization: Bearer {{loginSara.response.body.accessToken}}
+
+### 11. Logout (revokes refresh token) -> 204 NoContent
+POST {{HostAddress}}/api/v1/auth/logout
+Authorization: Bearer {{loginSara.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{loginSara.response.body.refreshToken}}"
+}
